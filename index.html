@@ -161,48 +161,14 @@
   <script src="assets/js/layout.js" data-part="header"></script>
 
   <main>
-    <!-- ============ CLOTHESLINE SHOWCASE (live products) ============ -->
-    <section class="showcase is-loading" id="showcase" aria-labelledby="showcaseTitle">
-      <div class="showcase__bg" aria-hidden="true"></div>
-
-      <div class="showcase__stage" aria-label="Featured Chaniya Choli — use the arrow keys to browse">
-        <div class="rail" aria-hidden="true">
-          <img class="rail__cap" src="assets/images/rail/rail-left.png" alt="" width="174" height="300">
-          <div class="rail__bar"></div>
-          <img class="rail__cap" src="assets/images/rail/rail-right.png" alt="" width="174" height="300">
-        </div>
-        <ul class="showcase__line"></ul>
-        <aside class="showcase__panel" aria-live="polite" aria-labelledby="scName">
-          <div class="showcase__loader"><span class="vs-spinner"></span></div>
-        </aside>
-        <button type="button" class="showcase__arrow showcase__arrow--prev" data-step="-1" aria-label="Previous design">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <button type="button" class="showcase__arrow showcase__arrow--next" data-step="1" aria-label="Next design">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>
-
-      <div class="showcase__dots" role="group" aria-label="Designs"></div>
-
-      <div class="showcase__copy">
-        <h1 id="showcaseTitle"><span class="showcase__kicker">Designer Chaniya Choli · Jamnagar</span>Elegance Woven<br><em>in Every Thread</em></h1>
-        <svg class="showcase__flourish" viewBox="0 0 240 20" aria-hidden="true"><path d="M2 12c40-10 70 6 110 0s60-12 90-4c14 4 24 4 36-2"/></svg>
-        <a href="shop.html" class="showcase__cta">Explore Collection →</a>
-      </div>
-
-      <div class="showcase__strip showcase__thumbs-wrap">
-        <button type="button" class="strip__nav" data-scroll="-1" aria-label="Scroll designs left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <ul class="showcase__thumbs" aria-label="All designs"></ul>
-        <button type="button" class="strip__nav" data-scroll="1" aria-label="Scroll designs right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>
-
-      <ul class="showcase__badges" aria-label="Why shop with us">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Complimentary Shipping</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Secure UPI Payments</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.5 3 4 4.5 7 5-1 3-1 6 0 9-3 .5-5.5 2-7 4-1.5-2-4-3.5-7-4 1-3 1-6 0-9 3-.5 5.5-2 7-5Z"/></svg>Artisan Made</li>
-      </ul>
-    </section>
+    <a href="shop.html" class="block">
+      <img class="block h-auto w-full" src="assets/images/home-banner.webp" width="1344" height="756" fetchpriority="high"
+        alt="Royal Bloom Pink &amp; Black Lehenga – Grace Your Moments with Timeless Elegance. Shop the collection">
+    </a>
+    <header class="vs-page-head">
+      <p class="vs-kicker">Designer Chaniya Choli · Jamnagar</p>
+      <h1 class="vs-page-title mt-3">Elegance Woven <em>in Every Thread</em></h1>
+    </header>
 
     <!-- ============ COLLECTIONS ============ -->
     <section class="section" id="collections" aria-labelledby="collectionsTitle">
@@ -317,7 +283,6 @@
 
   <script src="assets/js/layout.js" data-part="footer"></script>
   <script src="assets/js/main.js" defer></script>
-  <script type="module" src="assets/js/showcase.js"></script>
   <script type="module">
     import { sb, isConfigured, NOT_CONFIGURED_HTML } from "./assets/js/lib/supabase.js";
     import { productCard, PRODUCT_CARD_SELECT } from "./assets/js/lib/util.js";
