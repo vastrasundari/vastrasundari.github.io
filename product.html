@@ -88,6 +88,8 @@
         { "@type": "ListItem", position: 3, name: p.name, item: SITE + "/" + path },
       ] });
       const details = [["Fabric", p.fabric], ["Craft", p.craft], ["Colour", p.color], ["Collection", col?.label]].filter(([, v]) => v);
+      // one highlight per line; drop any bullet the admin typed or pasted
+      const highlights = (p.highlights || "").split("\n").map((l) => l.replace(/^[\s•✓✔*–-]+/, "").trim()).filter(Boolean);
       let selected = null;
       let qty = 1;
 
@@ -141,6 +143,11 @@
             </div>
             <p class="mt-3 hidden text-sm text-burgundy" id="addedMsg" role="status"></p>
 
+            ${highlights.length ? `<div class="mt-10 border-t border-gold/30 pt-6">
+              <h2 class="vs-label">Key Highlights</h2>
+              <ul class="space-y-2 text-[15px] leading-7 text-charcoal/80">
+                ${highlights.map((h) => `<li class="flex gap-3"><span class="text-gold" aria-hidden="true">✓</span><span>${esc(h)}</span></li>`).join("")}
+              </ul></div>` : ""}
             ${p.description ? `<div class="mt-10 border-t border-gold/30 pt-6">
               <h2 class="vs-label">Description</h2>
               <div class="whitespace-pre-line text-[15px] leading-7 text-charcoal/80">${esc(p.description)}</div></div>` : ""}

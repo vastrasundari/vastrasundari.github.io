@@ -80,6 +80,8 @@ export async function renderProductEditor(view, id) {
           <div><label class="ad-label" for="slug">URL slug *</label><input class="ad-input" id="slug" required maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*" value="${esc(p.slug)}">
             <p class="mt-1 text-xs text-charcoal/50">Lowercase letters, numbers and hyphens. Used in the product link.</p></div>
           <div><label class="ad-label" for="description">Description</label><textarea class="ad-input" id="description" rows="6" maxlength="5000">${esc(p.description || "")}</textarea></div>
+          <div><label class="ad-label" for="highlights">Key Highlights</label><textarea class="ad-input" id="highlights" rows="5" maxlength="2000" placeholder="Kutchi mirror work&#10;Matching dupatta included">${esc(p.highlights || "")}</textarea>
+            <p class="mt-1 text-xs text-charcoal/50">One highlight per line. Shown as a ticked list on the product page.</p></div>
           <div class="grid gap-4 md:grid-cols-3">
             <div><label class="ad-label" for="fabric">Fabric</label><input class="ad-input" id="fabric" maxlength="120" value="${esc(p.fabric || "")}" placeholder="e.g. Pure silk"></div>
             <div><label class="ad-label" for="craft">Craft / work</label><input class="ad-input" id="craft" maxlength="120" value="${esc(p.craft || "")}" placeholder="e.g. Kutchi mirror work"></div>
@@ -175,7 +177,7 @@ export async function renderProductEditor(view, id) {
     const price = Number(v("price"));
     const compare = v("compare") ? Number(v("compare")) : null;
     const row = {
-      name: v("name"), slug: v("slug"), description: v("description") || null,
+      name: v("name"), slug: v("slug"), description: v("description") || null, highlights: v("highlights") || null,
       collection: v("collection"), fabric: v("fabric") || null, craft: v("craft") || null, color: v("color") || null,
       price, compare_at_price: compare,
       is_active: document.getElementById("is_active").checked,

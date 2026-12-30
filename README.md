@@ -245,7 +245,7 @@ window.VS_CONFIG = {
 };
 ```
 
-Then add products in **Admin → Products** (name, collection, price, sizes with stock, images). Products appear on the store as soon as they are marked **Live on store**.
+Then add products in **Admin → Products** (name, collection, price, key highlights – one per line, sizes with stock, images). Products appear on the store as soon as they are marked **Live on store**.
 
 ---
 

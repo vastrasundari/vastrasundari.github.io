@@ -55,6 +55,7 @@ create table if not exists public.products (
   created_at        timestamptz not null default now(),
   updated_at        timestamptz not null default now()
 );
+alter table public.products add column if not exists highlights text check (char_length(highlights) <= 2000);  -- one per line
 create index if not exists products_active_collection_idx on public.products (is_active, collection);
 create index if not exists products_active_created_idx    on public.products (is_active, created_at desc);
 
