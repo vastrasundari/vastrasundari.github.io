@@ -180,6 +180,7 @@
         addBtn.textContent = "Add to Bag";
         syncQty();
       });
+      if (sizes.length === 1) document.querySelector("#sizes button").click();   // only one size: preselect it (no-op when sold out)
       document.getElementById("qMinus").onclick = () => { qty--; syncQty(); };
       document.getElementById("qPlus").onclick = () => { qty++; syncQty(); };
 
