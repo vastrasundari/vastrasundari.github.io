@@ -6,8 +6,16 @@
   // Entrance animations
   requestAnimationFrame(() => body.classList.add('is-loaded'));
 
-  // Sticky header shadow / compact state
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+  // Sticky header: compact state, hides on scroll down and returns on scroll up
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = Math.max(0, window.scrollY);
+    header.classList.toggle('is-scrolled', y > 40);
+    if (y <= header.offsetHeight) header.classList.remove('is-hidden');
+    else if (Math.abs(y - lastY) < 6) return;   // ignore tiny jitters
+    else header.classList.toggle('is-hidden', y > lastY);
+    lastY = y;
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 

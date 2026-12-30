@@ -17,7 +17,8 @@
   --container: 1320px;
   --gutter: clamp(16px, 4vw, 48px);
   --ease: cubic-bezier(.22, .61, .36, 1);
-  --header-h: 89px;
+  --header-h: 74px;
+  --header-top: 10px;
 }
 
 /* ---------- Reset ---------- */
@@ -92,14 +93,23 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
 }
 
 /* ---------- Header ---------- */
+/* Floating bar: container width, fixed 10px from the top */
+body:has(> .header) { padding-top: calc(var(--header-h) + var(--header-top)); }
+body:has(.home-banner) { padding-top: 0; }   /* home: the bar overlaps the banner */
 .header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: var(--header-top);
+  left: 0; right: 0;
   z-index: 50;
-  background: rgba(250, 247, 240, .97);
-  border-bottom: 1px solid rgba(197, 160, 74, .3);
-  transition: box-shadow .4s var(--ease);
+  width: calc(100% - 20px);
+  max-width: var(--container);
+  margin-inline: auto;
+  background: rgba(250, 247, 240, .95);
+  border: 1px solid rgba(197, 160, 74, .3);
+  border-radius: 12px;
+  transition: box-shadow .4s var(--ease), transform .35s var(--ease);
 }
+.header.is-hidden:not(:has(:focus-visible)) { transform: translateY(calc(-100% - var(--header-top) - 4px)); }   /* stays visible for keyboard users */
 .header.is-scrolled { box-shadow: 0 10px 30px -18px rgba(100, 27, 50, .35); }
 
 .header__top {
@@ -107,7 +117,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
   grid-template-columns: 1fr auto 1fr;   /* nav sits in the exact centre */
   align-items: center;
   gap: clamp(16px, 2vw, 32px);
-  padding-block: 12px;
+  padding-block: 8px;
   transition: padding .4s var(--ease);
 }
 .header.is-scrolled .header__top { padding-block: 6px; }
@@ -117,7 +127,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
 
 .logo { display: block; justify-self: start; line-height: 0; }
 .logo__img {
-  width: 64px; height: 64px;
+  width: 56px; height: 56px;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 0 0 2px var(--ivory), 0 0 0 3px rgba(197, 160, 74, .7), 0 8px 18px -10px rgba(60, 10, 40, .6);
@@ -400,7 +410,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1240px) {
-  :root { --header-h: 63px; }
+  :root { --header-h: 64px; }
+  body:has(.home-banner) { padding-top: 58px; }   /* small banner: overlap only its top edge, keeping the face and text clear */
   .nav { display: none; }
   .header__top { position: relative; display: flex; justify-content: space-between; padding-block: 10px; }
   .header__burger {
