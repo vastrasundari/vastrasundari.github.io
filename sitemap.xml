@@ -2,52 +2,84 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vastrasundari.duckdns.org/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://vastrasundari.duckdns.org/shop.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://vastrasundari.duckdns.org/shop.html?collection=navratri</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://vastrasundari.duckdns.org/shop.html?collection=bridal</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://vastrasundari.duckdns.org/shop.html?collection=festive</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vastrasundari.duckdns.org/shop.html?rent=1</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://vastrasundari.duckdns.org/shop.html?new=1</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vastrasundari.duckdns.org/product.html?slug=dress</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://vastrasundari.duckdns.org/product.html?slug=black-mustard-yellow-cream-color-blocked-kalidar-lehenga-choli-with-gold-embroidered-dupatta</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/2ef87f00-6ba3-4762-8e35-f478984c5a8a/e4fe07dd-4717-404d-9aad-a09612c20ce3.png</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/9b1173ee-194e-4025-a4e3-1d84b1da5f3d/d6b7ce34-212a-4d0f-be97-a3d7f7f3110d.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/9b1173ee-194e-4025-a4e3-1d84b1da5f3d/cbaa5433-51cb-40b7-96e8-b08198e32491.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://vastrasundari.duckdns.org/product.html?slug=black-saree</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://vastrasundari.duckdns.org/product.html?slug=olive-green-black-garba-lehenga-choli</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/1a45174f-37e8-455c-ac74-d118fe5d2442/a670a495-38fd-4d82-948f-2e1cd82969d3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/92597c17-c3bd-4485-bcb8-5b286add6488/4498861e-5124-4c6a-aa9f-ce8bf58aee54.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/92597c17-c3bd-4485-bcb8-5b286add6488/30a22e7b-1a36-4f0c-85c4-82727f55553f.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/92597c17-c3bd-4485-bcb8-5b286add6488/7c27905c-b22f-4dda-b2c6-e9879b79e8de.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vastrasundari.duckdns.org/product.html?slug=emerald-grace-black-teal-green-designer-lehenga-choli-set</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/f398f481-3409-4e89-9fa8-83a486aa905f/a127b699-e35f-4c48-b763-cdb584db7ec6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/f398f481-3409-4e89-9fa8-83a486aa905f/e30603b7-012e-4855-8368-da8be0beb068.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/f398f481-3409-4e89-9fa8-83a486aa905f/5de73886-6480-402b-af6f-39a4e417284e.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/f398f481-3409-4e89-9fa8-83a486aa905f/93e4e319-8c17-43ee-9441-0f8df1a84eab.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/f398f481-3409-4e89-9fa8-83a486aa905f/a1a7ab0c-e3eb-4cdd-98dc-0cf522ae1f7d.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/f398f481-3409-4e89-9fa8-83a486aa905f/31a604e0-8a22-4d8d-ba60-690fcb6aa677.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vastrasundari.duckdns.org/product.html?slug=royal-bloom-pink-black-lehenga</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/a2161381-d053-49ac-91d9-efa48b1f1c07/53e29f94-2ae2-416f-8208-fb93300529fa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/a2161381-d053-49ac-91d9-efa48b1f1c07/80e0baf0-9785-429f-b981-2d318baa6012.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/a2161381-d053-49ac-91d9-efa48b1f1c07/0d20ec26-84e9-45e9-bf32-91bcaac91d2b.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/a2161381-d053-49ac-91d9-efa48b1f1c07/dcf5d064-012d-4a6b-b451-6075ba0c8e7a.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bgvneqehpekmguqihwml.supabase.co/storage/v1/object/public/product-images/products/a2161381-d053-49ac-91d9-efa48b1f1c07/0e0ece12-159c-447f-86d4-2a94bf73858b.jpg</image:loc></image:image>
   </url>
 </urlset>

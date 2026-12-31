@@ -12,7 +12,7 @@ const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
 // ============================================================== LIST
 export async function renderProducts(view) {
   const { data, error } = await sb.from("products")
-    .select("id, slug, name, collection, price, is_active, is_featured, is_new_arrival, created_at, product_images(image_url, sort_order), product_sizes(size_label, stock)")
+    .select("*, product_images(image_url, sort_order), product_sizes(size_label, stock)")
     .order("created_at", { ascending: false });
   if (error) throw error;
 
@@ -36,7 +36,7 @@ export async function renderProducts(view) {
                 <div><a href="#/products/${p.id}" class="font-medium hover:text-burgundy">${esc(p.name)}</a>
                 <p class="text-xs text-charcoal/50">${esc(p.slug)}</p></div></div></td>
               <td class="ad-td">${esc(COLLECTIONS[p.collection]?.label || p.collection)}</td>
-              <td class="ad-td text-right">${inr(p.price)}</td>
+              <td class="ad-td text-right">${inr(p.price)}${p.rent_price ? `<p class="text-xs text-charcoal/50">Rent ${inr(p.rent_price)}/day</p>` : ""}</td>
               <td class="ad-td text-xs">${p.product_sizes.length ? p.product_sizes.map((s) =>
                 `<span class="mr-1 inline-block rounded px-1.5 py-0.5 ${s.stock ? "bg-charcoal/5" : "bg-red-50 text-red-700"}">${esc(s.size_label)}: ${s.stock}</span>`).join("") : "—"}
                 <p class="mt-1 text-charcoal/50">Total ${total}</p></td>
@@ -117,6 +117,11 @@ export async function renderProductEditor(view, id) {
             <div><label class="ad-label" for="price">Price (₹) *</label><input class="ad-input" id="price" type="number" min="1" step="0.01" required value="${esc(p.price)}"></div>
             <div><label class="ad-label" for="compare">Compare-at (₹)</label><input class="ad-input" id="compare" type="number" min="1" step="0.01" value="${esc(p.compare_at_price ?? "")}"></div>
           </div>
+          <div class="grid grid-cols-2 gap-3 border-t border-charcoal/10 pt-4">
+            <div><label class="ad-label" for="rent_price">Rent per day (₹)</label><input class="ad-input" id="rent_price" type="number" min="1" step="0.01" value="${esc(p.rent_price ?? "")}"></div>
+            <div><label class="ad-label" for="rent_deposit">Rent deposit (₹)</label><input class="ad-input" id="rent_deposit" type="number" min="1" step="0.01" value="${esc(p.rent_deposit ?? "")}"></div>
+            <p class="col-span-full text-xs text-charcoal/50">Fill in the rent to show this product in “On Rent”. Leave it empty if it is only for sale.</p>
+          </div>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="is_active" ${p.is_active ? "checked" : ""}> Live on store</label>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="is_new_arrival" ${p.is_new_arrival ? "checked" : ""}> Show in New Arrivals</label>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="is_featured" ${p.is_featured ? "checked" : ""}> Featured</label>
@@ -176,10 +181,12 @@ export async function renderProductEditor(view, id) {
     const v = (k) => document.getElementById(k).value.trim();
     const price = Number(v("price"));
     const compare = v("compare") ? Number(v("compare")) : null;
+    const rent = v("rent_price") ? Number(v("rent_price")) : null;
+    const deposit = v("rent_deposit") ? Number(v("rent_deposit")) : null;
     const row = {
       name: v("name"), slug: v("slug"), description: v("description") || null, highlights: v("highlights") || null,
       collection: v("collection"), fabric: v("fabric") || null, craft: v("craft") || null, color: v("color") || null,
-      price, compare_at_price: compare,
+      price, compare_at_price: compare, rent_price: rent, rent_deposit: deposit,
       is_active: document.getElementById("is_active").checked,
       is_new_arrival: document.getElementById("is_new_arrival").checked,
       is_featured: document.getElementById("is_featured").checked,
@@ -188,6 +195,9 @@ export async function renderProductEditor(view, id) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(row.slug)) return fail("Slug may only contain lowercase letters, numbers and single hyphens.");
     if (!(price > 0)) return fail("Please enter a valid price.");
     if (compare !== null && !(compare > price)) return fail("Compare-at price must be higher than the price.");
+    if (rent !== null && !(rent > 0)) return fail("Please enter a valid rent per day.");
+    if (deposit !== null && !(deposit > 0)) return fail("Please enter a valid rent deposit, or leave it empty.");
+    if (deposit !== null && rent === null) return fail("Enter the rent per day as well, or clear the deposit.");
 
     const cleanSizes = sizes.map((s, i) => ({ ...s, size_label: String(s.size_label).trim(), stock: Number(s.stock), sort_order: i }));
     if (cleanSizes.some((s) => !s.size_label)) return fail("Every size needs a label.");

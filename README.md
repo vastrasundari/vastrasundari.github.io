@@ -245,7 +245,7 @@ window.VS_CONFIG = {
 };
 ```
 
-Then add products in **Admin → Products** (name, collection, price, key highlights – one per line, sizes with stock, images). Products appear on the store as soon as they are marked **Live on store**.
+Then add products in **Admin → Products** (name, collection, price, key highlights – one per line, sizes with stock, images). To offer a product on rent, also fill in **Rent per day** (and an optional refundable **Rent deposit**): it then appears under **On Rent**, and customers send their dates by WhatsApp. Rentals do not go through checkout or change stock. Products appear on the store as soon as they are marked **Live on store**.
 
 ---
 

@@ -130,6 +130,14 @@
     },
     {
      "@type": "Question",
+     "name": "Can I take a Chaniya Choli on rent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Designs in our On Rent section show the rent per day. Open a design, choose your dates and send us the booking on WhatsApp – we confirm availability before you pay."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "How do I track my order?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -213,6 +221,24 @@
       </div>
     </section>
 
+    <!-- ============ ON RENT (products live from Supabase) ============ -->
+    <section class="section bg-[#f1ead9]" id="rent" aria-labelledby="rentTitle">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Chaniya Choli on Rent</p>
+          <h2 class="section__title" id="rentTitle">Wear It for <em>Your Special Day</em></h2>
+          <p class="section__lead">Need a designer Chaniya Choli for just a few days? Take it on rent for garba nights, a wedding or a festival.</p>
+        </div>
+        <ol class="grid gap-8 text-center md:grid-cols-3">
+          <li><h3 class="font-display text-xl text-burgundy">1. Choose a design</h3><p class="mt-2 text-sm text-charcoal/70">Every rental design shows its rent per day and any refundable deposit.</p></li>
+          <li><h3 class="font-display text-xl text-burgundy">2. Pick your dates</h3><p class="mt-2 text-sm text-charcoal/70">See the total rent, then send us your booking on WhatsApp. We confirm availability.</p></li>
+          <li><h3 class="font-display text-xl text-burgundy">3. Wear and return</h3><p class="mt-2 text-sm text-charcoal/70">Enjoy your celebration, return the outfit and get your deposit back.</p></li>
+        </ol>
+        <div class="mt-10" hidden><div id="rentProducts" class="product-grid"></div></div>
+        <div class="section__cta"><a href="shop.html?rent=1" class="vs-btn vs-btn--primary">View Designs on Rent</a></div>
+      </div>
+    </section>
+
     <!-- ============ JAMNAGAR (local SEO content) ============ -->
     <section class="section local" id="jamnagar" aria-labelledby="localTitle">
       <div class="container local__grid">
@@ -226,6 +252,7 @@
             <li><a href="shop.html?collection=navratri">Navratri Chaniya Choli</a></li>
             <li><a href="shop.html?collection=bridal">Bridal Chaniya Choli</a></li>
             <li><a href="shop.html?collection=festive">Festive Chaniya Choli</a></li>
+            <li><a href="shop.html?rent=1">Chaniya Choli on Rent</a></li>
             <li><a href="shop.html?new=1">New Arrivals</a></li>
           </ul>
           <p class="local__areas"><strong>We deliver across Jamnagar:</strong> Patel Colony, Digvijay Plot, Bedi Bandar Road, Ranjit Sagar Road, Gulab Nagar, Khodiyar Colony and every other area – and also in Rajkot and Ahmedabad.</p>
@@ -247,6 +274,10 @@
           <details class="faq__item">
             <summary>Do you have bridal Chaniya Choli?</summary>
             <p>Yes. Our Bridal collection has heavily embroidered Chaniya Choli with zari, zardozi and mirror work for weddings and receptions.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Can I take a Chaniya Choli on rent?</summary>
+            <p>Yes. Designs in our On Rent section show the rent per day. Open a design, choose your dates and send us the booking on WhatsApp – we confirm availability before you pay.</p>
           </details>
           <details class="faq__item">
             <summary>How do I track my order?</summary>
@@ -303,6 +334,15 @@
         grid.outerHTML = `<div class="vs-empty"><p class="font-display text-2xl text-burgundy">New designs arriving soon</p></div>`;
       } else {
         grid.innerHTML = data.map(productCard).join("");
+      }
+
+      const { data: rentals } = await sb.from("products").select(PRODUCT_CARD_SELECT)
+        .eq("is_active", true).not("rent_price", "is", null)
+        .order("created_at", { ascending: false }).limit(4);
+      if (rentals?.length) {
+        const rentGrid = document.getElementById("rentProducts");
+        rentGrid.innerHTML = rentals.map(productCard).join("");
+        rentGrid.parentElement.hidden = false;
       }
     }
   </script>

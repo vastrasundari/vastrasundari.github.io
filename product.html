@@ -90,6 +90,8 @@
       const details = [["Fabric", p.fabric], ["Craft", p.craft], ["Colour", p.color], ["Collection", col?.label]].filter(([, v]) => v);
       // one highlight per line; drop any bullet the admin typed or pasted
       const highlights = (p.highlights || "").split("\n").map((l) => l.replace(/^[\s•✓✔*–-]+/, "").trim()).filter(Boolean);
+      const waNumber = String(window.VS_CONFIG?.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+      const today = new Date().toLocaleDateString("en-CA");   // yyyy-mm-dd, local time
       let selected = null;
       let qty = 1;
 
@@ -142,6 +144,18 @@
               </button>
             </div>
             <p class="mt-3 hidden text-sm text-burgundy" id="addedMsg" role="status"></p>
+
+            ${p.rent_price ? `<form class="mt-8 border border-gold/30 bg-white p-5" id="rentForm">
+              <h2 class="font-display text-xl text-burgundy">Take it on rent</h2>
+              <p class="mt-1 text-sm"><span class="font-medium">${inr(p.rent_price)}</span> per day${p.rent_deposit ? ` · ${inr(p.rent_deposit)} refundable deposit` : ""}</p>
+              ${waNumber ? `<div class="mt-4 grid grid-cols-2 gap-3">
+                <div><label class="vs-label" for="rentFrom">From</label><input class="vs-input !px-3" type="date" id="rentFrom" min="${today}" required></div>
+                <div><label class="vs-label" for="rentTo">To</label><input class="vs-input !px-3" type="date" id="rentTo" min="${today}" required></div>
+              </div>
+              <p class="mt-3 text-sm text-charcoal/70" id="rentTotal" aria-live="polite">Choose your dates to see the total rent.</p>
+              <button class="vs-btn vs-btn--outline mt-4 w-full">Book on WhatsApp</button>
+              <p class="mt-2 text-xs text-charcoal/55">We confirm availability for your dates on WhatsApp before you pay.</p>` : ""}
+            </form>` : ""}
 
             ${highlights.length ? `<div class="mt-10 border-t border-gold/30 pt-6">
               <h2 class="vs-label">Key Highlights</h2>
@@ -201,6 +215,35 @@
         msg.innerHTML = `Added to your bag — <a href="cart.html" class="underline underline-offset-4">View bag & checkout</a>`;
         msg.classList.remove("hidden");
       });
+
+      // rent enquiry: opens WhatsApp with the design, size, dates and total filled in
+      const rentFrom = document.getElementById("rentFrom");
+      const rentTo = document.getElementById("rentTo");
+      if (rentFrom) {
+        const quote = () => {
+          const days = (new Date(rentTo.value) - new Date(rentFrom.value)) / 864e5 + 1;   // both days included
+          return days >= 1 ? `${days} day${days === 1 ? "" : "s"} × ${inr(p.rent_price)} = ${inr(days * p.rent_price)}` : "";
+        };
+        const syncRent = () => {
+          rentTo.min = rentFrom.value || today;
+          if (rentTo.value && rentTo.value < rentTo.min) rentTo.value = rentTo.min;
+          document.getElementById("rentTotal").textContent = quote() || "Choose your dates to see the total rent.";
+        };
+        rentFrom.addEventListener("change", syncRent);
+        rentTo.addEventListener("change", syncRent);
+        document.getElementById("rentForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = [
+            "Hello Vastra Sundari, I would like to take this on rent:", p.name,
+            selected && `Size: ${selected.size_label}`,
+            `Dates: ${rentFrom.value.split("-").reverse().join("-")} to ${rentTo.value.split("-").reverse().join("-")}`,
+            `Rent: ${quote()}`,
+            p.rent_deposit && `Refundable deposit: ${inr(p.rent_deposit)}`,
+            `${SITE}/${path}`,
+          ].filter(Boolean).join("\n");
+          window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        });
+      }
 
       const wishBtn = document.getElementById("wishBtn");
       const syncWish = (on) => {

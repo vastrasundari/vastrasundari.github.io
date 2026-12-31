@@ -56,6 +56,7 @@
     const params = new URLSearchParams(location.search);
     const collection = COLLECTIONS[params.get("collection")] ? params.get("collection") : "";
     const onlyNew = params.get("new") === "1";
+    const onlyRent = params.get("rent") === "1";
     // keep only safe characters — the term is used in a PostgREST filter
     const q = (params.get("q") || "").replace(/[^\p{L}\p{N} -]/gu, "").trim().slice(0, 60);
 
@@ -68,6 +69,7 @@
     const blurb = document.getElementById("shopBlurb");
     if (q) { title.textContent = `“${q}”`; document.getElementById("shopKicker").textContent = "Search results"; blurb.textContent = ""; }
     else if (onlyNew) { title.textContent = "New Arrivals"; blurb.textContent = "The latest designs from our artisans."; }
+    else if (onlyRent) { title.textContent = "Chaniya Choli on Rent"; blurb.textContent = "Wear a designer Chaniya Choli for your special day and return it afterwards. Open a design to pick your dates."; }
     else if (collection) { title.textContent = COLLECTIONS[collection].label; blurb.textContent = COLLECTIONS[collection].blurb; }
     // Search-engine tags: each collection is its own indexable page aimed at Jamnagar shoppers
     const SEO = {
@@ -86,6 +88,9 @@
     } else if (onlyNew) {
       setPageMeta({ title: "New Arrival Chaniya Choli in Jamnagar | Vastra Sundari",
         description: "The latest Chaniya Choli designs at Vastra Sundari, Jamnagar – new Navratri, bridal and festive arrivals. Free delivery, UPI payment.", path: "shop.html?new=1" });
+    } else if (onlyRent) {
+      setPageMeta({ title: "Chaniya Choli on Rent in Jamnagar | Vastra Sundari",
+        description: "Rent a designer Chaniya Choli in Jamnagar for Navratri garba, weddings and festivals. See the rent per day and book your dates on WhatsApp.", path: "shop.html?rent=1" });
     } else {
       setPageMeta({ title: document.title, description: document.querySelector('meta[name="description"]').content, path: "shop.html" });
     }
@@ -98,9 +103,10 @@
     const tab = (label, href, active) =>
       `<a href="${href}" class="whitespace-nowrap px-4 py-2 text-[11px] font-medium uppercase tracking-[.18em] ${active ? "bg-burgundy text-ivory" : "text-charcoal/70 hover:text-burgundy"}">${label}</a>`;
     document.getElementById("shopTabs").innerHTML =
-      tab("All", "shop.html", !collection && !onlyNew && !q) +
+      tab("All", "shop.html", !collection && !onlyNew && !onlyRent && !q) +
       tab("New Arrivals", "shop.html?new=1", onlyNew) +
-      Object.entries(COLLECTIONS).map(([k, c]) => tab(c.label.replace(" Collection", ""), `shop.html?collection=${k}`, collection === k)).join("");
+      Object.entries(COLLECTIONS).map(([k, c]) => tab(c.label.replace(" Collection", ""), `shop.html?collection=${k}`, collection === k)).join("") +
+      tab("On Rent", "shop.html?rent=1", onlyRent);
 
     sortSel.addEventListener("change", () => {
       params.set("sort", sortSel.value);
@@ -114,12 +120,14 @@
       let query = sb.from("products").select(PRODUCT_CARD_SELECT).eq("is_active", true);
       if (collection) query = query.eq("collection", collection);
       if (onlyNew) query = query.eq("is_new_arrival", true);
+      if (onlyRent) query = query.not("rent_price", "is", null);
       if (q) {
         const like = `%${q}%`;
         query = query.or(["name", "description", "craft", "fabric", "color"].map((c) => `${c}.ilike.${like}`).join(","));
       }
-      if (sortSel.value === "price_asc") query = query.order("price", { ascending: true });
-      else if (sortSel.value === "price_desc") query = query.order("price", { ascending: false });
+      const priceCol = onlyRent ? "rent_price" : "price";
+      if (sortSel.value === "price_asc") query = query.order(priceCol, { ascending: true });
+      else if (sortSel.value === "price_desc") query = query.order(priceCol, { ascending: false });
       else query = query.order("created_at", { ascending: false });
 
       const { data, error } = await query.limit(120);

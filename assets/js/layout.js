@@ -19,10 +19,10 @@
   var NAV = [
     ["Home", "index.html"],
     ["New Arrivals", "shop.html?new=1"],
-    ["Chaniya Choli", "shop.html"],
     ["Navratri Collection", "shop.html?collection=navratri", "Navratri"],
     ["Bridal Collection", "shop.html?collection=bridal", "Bridal"],
     ["Festive Collection", "shop.html?collection=festive", "Festive"],
+    ["On Rent", "shop.html?rent=1"],
     ["About Us", "index.html#about"],
     ["Contact", "index.html#contact"],
   ];
@@ -36,7 +36,8 @@
     if (page !== "shop.html") return true;
     var p = new URLSearchParams(location.search);
     return (u.searchParams.get("collection") || "") === (p.get("collection") || "") &&
-           (u.searchParams.get("new") || "") === (p.get("new") || "");
+           (u.searchParams.get("new") || "") === (p.get("new") || "") &&
+           (u.searchParams.get("rent") || "") === (p.get("rent") || "");
   }
 
   function navItems(cls, short) {
@@ -107,7 +108,8 @@
     '<p>Jamnagar’s boutique for exclusive Gujarati Chaniya Choli — handcrafted for Navratri, weddings and every festive moment. Delivering in Jamnagar, Rajkot and Ahmedabad.</p></div>' +
     '<div><h4>Shop</h4><ul>' +
     '<li><a href="shop.html?new=1">New Arrivals</a></li><li><a href="shop.html?collection=navratri">Navratri</a></li>' +
-    '<li><a href="shop.html?collection=bridal">Bridal</a></li><li><a href="shop.html?collection=festive">Festive</a></li></ul></div>' +
+    '<li><a href="shop.html?collection=bridal">Bridal</a></li><li><a href="shop.html?collection=festive">Festive</a></li>' +
+    '<li><a href="shop.html?rent=1">On Rent</a></li></ul></div>' +
     '<div><h4>Help</h4><ul><li><a href="order.html">Track my order</a></li><li><a href="cart.html">Shopping bag</a></li>' +
     "<li>Secure UPI payments</li></ul></div>" +
     "<div><h4>Contact</h4><ul>" + (contactLines() || "<li>We would love to hear from you.</li>") + "</ul></div>" +

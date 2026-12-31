@@ -73,9 +73,10 @@ export function productCard(p) {
         <span class="font-medium text-burgundy">${inr(p.price)}</span>
         ${p.compare_at_price ? `<span class="ml-2 text-charcoal/45 line-through">${inr(p.compare_at_price)}</span>` : ""}
       </p>
+      ${p.rent_price ? `<p class="mt-1 text-xs text-charcoal/70">On rent: <span class="font-medium text-burgundy">${inr(p.rent_price)}</span> / day</p>` : ""}
     </div>
   </a>`;
 }
 
 export const PRODUCT_CARD_SELECT =
-  "id, slug, name, collection, price, compare_at_price, is_new_arrival, is_featured, created_at, product_images(image_url, sort_order), product_sizes(stock)";
+  "*, product_images(image_url, sort_order), product_sizes(stock)";

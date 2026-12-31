@@ -14,6 +14,7 @@ const pages = [
   ["shop.html?collection=navratri", "weekly", "0.9"],
   ["shop.html?collection=bridal", "weekly", "0.9"],
   ["shop.html?collection=festive", "weekly", "0.9"],
+  ["shop.html?rent=1", "weekly", "0.9"],
   ["shop.html?new=1", "daily", "0.8"],
 ].map(([p, f, pr]) => ({ loc: `${SITE}/${p}`, lastmod: today, changefreq: f, priority: pr }));
 

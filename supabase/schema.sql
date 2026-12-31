@@ -56,6 +56,8 @@ create table if not exists public.products (
   updated_at        timestamptz not null default now()
 );
 alter table public.products add column if not exists highlights text check (char_length(highlights) <= 2000);  -- one per line
+alter table public.products add column if not exists rent_price   numeric(10, 2) check (rent_price > 0);     -- per day; null = not for rent
+alter table public.products add column if not exists rent_deposit numeric(10, 2) check (rent_deposit > 0);   -- refundable; null = no deposit
 create index if not exists products_active_collection_idx on public.products (is_active, collection);
 create index if not exists products_active_created_idx    on public.products (is_active, created_at desc);
 
